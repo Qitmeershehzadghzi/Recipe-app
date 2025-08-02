@@ -1,33 +1,45 @@
-import React from "react";
-import pizza from './pizza.webp'; // Image path updated
-import RecipeItem from "../components/RecipeItem";
+
+import React, { useState } from 'react'
+import foodRecipe from '../assets/foodRecipe.png'
+// import Navbar from '../components/Navbar'
+// import Footer from '../components/Footer'
+import RecipeItems from '../components/RecipeItem'
+import { useNavigate } from 'react-router-dom'
+import Modal from '../components/Modal'
+import InputForm from '../components/InputForm'
 
 export default function Home() {
+    const navigate = useNavigate()
+    const [isOpen, setIsOpen] = useState(false)
+
+    const addRecipe = () => {
+        let token = localStorage.getItem("token")
+        if (token)
+            navigate("/addRecipe")
+        else {
+            setIsOpen(true)
+        }
+    }
+
     return (
         <>
-        
-            <section className="home">
-                <div className="left">
-                    <h1>Food recipe</h1>
-                    <h5>
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here,
-                    </h5>
-                    <button>Share your recipe</button>
+            <section className='home'>
+                <div className='left'>
+                    <h1>Food Recipe</h1>
+                    <h5>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</h5>
+                    <button onClick={addRecipe}>Share your recipe</button>
                 </div>
-                <div className="right">
-                    <img src={pizza} width="320px" height="300px" alt="pizza" />
+                <div className='right'>
+                    <img src={foodRecipe} width="320px" height="300px"></img>
                 </div>
             </section>
-
-            <div className="bg">
-                {/* <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#d4f6e8" fill-opacity="1" d="M0,64L12.6,53.3C25.3,43,51,21,76,21.3C101.1,21,126,43,152,69.3C176.8,96,202,128,227,133.3C252.6,139,278,117,303,138.7C328.4,160,354,224,379,208C404.2,192,429,96,455,90.7C480,85,505,171,531,186.7C555.8,203,581,149,606,133.3C631.6,117,657,139,682,149.3C707.4,160,733,160,758,149.3C783.2,139,808,117,834,133.3C858.9,149,884,203,909,213.3C934.7,224,960,192,985,170.7C1010.5,149,1036,139,1061,144C1086.3,149,1112,171,1137,202.7C1162.1,235,1187,277,1213,266.7C1237.9,256,1263,192,1288,170.7C1313.7,149,1339,171,1364,202.7C1389.5,235,1415,277,1427,298.7L1440,320L1440,320L1427.4,320C1414.7,320,1389,320,1364,320C1338.9,320,1314,320,1288,320C1263.2,320,1238,320,1213,320C1187.4,320,1162,320,1137,320C1111.6,320,1086,320,1061,320C1035.8,320,1011,320,985,320C960,320,935,320,909,320C884.2,320,859,320,834,320C808.4,320,783,320,758,320C732.6,320,707,320,682,320C656.8,320,632,320,606,320C581.1,320,556,320,531,320C505.3,320,480,320,455,320C429.5,320,404,320,379,320C353.7,320,328,320,303,320C277.9,320,253,320,227,320C202.1,320,177,320,152,320C126.3,320,101,320,76,320C50.5,320,25,320,13,320L0,320Z"></path></svg> */}
-                {/* SVG remains unchanged */}
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-<path fill="#d4f6e8" fill-opacity="1" d="M0,64L12.6,53.3C25.3,43,51,21,76,21.3C101.1,21,126,43,152,69.3C176.8,96,202,128,227,133.3C252.6,139,278,117,303,138.7C328.4,160,354,224,379,208C404.2,192,429,96,455,90.7C480,85,505,171,531,186.7C555.8,203,581,149,606,133.3C631.6,117,657,139,682,149.3C707.4,160,733,160,758,149.3C783.2,139,808,117,834,133.3C858.9,149,884,203,909,213.3C934.7,224,960,192,985,170.7C1010.5,149,1036,139,1061,144C1086.3,149,1112,171,1137,202.7C1162.1,235,1187,277,1213,266.7C1237.9,256,1263,192,1288,170.7C1313.7,149,1339,171,1364,202.7C1389.5,235,1415,277,1427,298.7L1440,320L1440,320L1427.4,320C1414.7,320,1389,320,1364,320C1338.9,320,1314,320,1288,320C1263.2,320,1238,320,1213,320C1187.4,320,1162,320,1137,320C1111.6,320,1086,320,1061,320C1035.8,320,1011,320,985,320C960,320,935,320,909,320C884.2,320,859,320,834,320C808.4,320,783,320,758,320C732.6,320,707,320,682,320C656.8,320,632,320,606,320C581.1,320,556,320,531,320C505.3,320,480,320,455,320C429.5,320,404,320,379,320C353.7,320,328,320,303,320C277.9,320,253,320,227,320C202.1,320,177,320,152,320C126.3,320,101,320,76,320C50.5,320,25,320,13,320L0,320Z"></path>                </svg>
+            <div className='bg'>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#d4f6e8" fillOpacity="1" d="M0,32L40,32C80,32,160,32,240,58.7C320,85,400,139,480,149.3C560,160,640,128,720,101.3C800,75,880,53,960,80C1040,107,1120,181,1200,213.3C1280,245,1360,235,1400,229.3L1440,224L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
             </div>
-            <div className="recipe">
-                <RecipeItem/>
+            {(isOpen) && <Modal onClose={() => setIsOpen(false)}><InputForm setIsOpen={() => setIsOpen(false)} /></Modal>}
+            <div className='recipe'>
+                <RecipeItems />
             </div>
         </>
-    );
+    )
 }

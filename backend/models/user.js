@@ -1,14 +1,16 @@
-const mongoose =require('mongoose')
-let userSchema =mongoose.Schema({
-email:{
-    required:true,
-    type:String,
-    unique:true
-},
-password:{
-        required:true,
-    type:String,
-}
 
+const mongoose=require("mongoose")
+
+const userSchema=mongoose.Schema({
+    email:{
+        type:String,
+        required:true,
+        unique:true
+    },
+    password:{
+        type:String,
+        required:true,
+    }
 },{timestamps:true})
-module.exports=mongoose.model('user',userSchema)
+
+module.exports=mongoose.model("User",userSchema)

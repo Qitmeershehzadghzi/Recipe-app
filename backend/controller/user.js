@@ -1,52 +1,43 @@
-let user =require('../models/user')
-let bcrypt =require('bcrypt')
-let jwt =require('jsonwebtoken')
+const User = require("../models/user")
+const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
 
-
-
-const userSignUp=async(req,res)=>{
-    let {email,password}=req.body
-    if(!email || !password){
-        return res.status(400).json({message:'email and password are required'})
+const userSignUp = async (req, res) => {
+    const { email, password } = req.body
+    if (!email || !password) {
+        return res.status(400).json({ message: "Email and password is required" })
     }
-    let User =await user.findOne({email})
-    if(User){
-        res.status(500).json({message:'email already exist'})
+    let user = await User.findOne({ email })
+    if (user) {
+        return res.status(400).json({ error: "Email is already exist" })
     }
-    const hashPass = await bcrypt.hash(password,10)
-    const newUser =await user.create({
-        email,
-        password:hashPass
+    const hashPwd = await bcrypt.hash(password, 10)
+    const newUser = await User.create({
+        email, password: hashPwd
     })
-    let token =jwt.sign({email,id:newUser._id},process.env.SECERAT_KEY)
-res.status(200).json({token,newUser})
-}
-const userLogin=async(req,res)=>{
-let {email,password}=req.body
-    if(!email || !password){
-        return res.status(400).json({message:'email and password are required'})
-    }
-        let User =await user.findOne({email})
-        if(User && bcrypt.compare(password,User.password)){
-                let token =jwt.sign({email,id:User._id},process.env.SECERAT_KEY)
-res.status(200).json({token,User})
-        }
-        else{
-            res.status(400).json({message:'invalid crendientials'})
-        }
+    let token = jwt.sign({ email, id: newUser._id }, process.env.SECRET_KEY)
+    return res.status(200).json({ token, user:newUser })
 
 }
+
+const userLogin = async (req, res) => {
+    const { email, password } = req.body
+    if (!email || !password) {
+        return res.status(400).json({ message: "Email and password is required" })
+    }
+    let user = await User.findOne({ email })
+    if (user && await bcrypt.compare(password, user.password)) {
+        let token = jwt.sign({ email, id: user._id }, process.env.SECRET_KEY)
+        return res.status(200).json({ token, user })
+    }
+    else {
+        return res.status(400).json({ error: "Invaild credientials" })
+    }
+}
+
 const getUser = async (req, res) => {
-  try {
-    const foundUser = await user.findById(req.params.id);
+    const user = await User.findById(req.params.id)
+    res.json({email:user.email})
+}
 
-    if (!foundUser) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    res.json({ email: foundUser.email });
-  } catch (error) {
-    res.status(500).json({ message: "Server error", error: error.message });
-  }
-};
-module.exports ={userSignUp,userLogin,getUser}
+module.exports = { userLogin, userSignUp, getUser }

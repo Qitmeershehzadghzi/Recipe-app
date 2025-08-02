@@ -1,75 +1,42 @@
-import React, { useState, useEffect } from "react";
-import Modal from "./Modal";
-import InputForm from "./inputForm";
-import { NavLink } from "react-router-dom";
+import React, { useEffect, useState } from 'react'
+import Modal from './Modal'
+import InputForm from './InputForm'
+import { NavLink } from 'react-router-dom'
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isLogin, setIsLogin] = useState(false);
+  const [isOpen,setIsOpen]=useState(false)
+  let token=localStorage.getItem("token")
+  const [isLogin,setIsLogin]=useState(token ? false : true)
+  let user=JSON.parse(localStorage.getItem("user"))
 
-  // Check login status when app loads
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    setIsLogin(!!token); // true if token exists
-  }, []);
+  useEffect(()=>{
+    setIsLogin(token ? false : true)
+  },[token])
 
-  const handleLoginSuccess = () => {
-    setIsLogin(true);
-    setIsOpen(false);
-  };
+  const checkLogin=()=>{
+    if(token){
+      localStorage.removeItem("token")
+      localStorage.removeItem("user")
+      setIsLogin(true)
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("userEmail");
-    setIsLogin(false);
-  };
+    }
+    else{
+      setIsOpen(true)
+    }
+  }
 
   return (
     <>
-      <header style={styles.header}>
-        <h2>Food Blog</h2>
-        <ul style={styles.navList}>
-          <li><NavLink to="/">Home</NavLink></li>
-          <li onClick={() => !isLogin && setIsOpen(true)}>
-            <NavLink to={isLogin ? "/myrecipe" : "/"}>My Recipe</NavLink>
-          </li>
-          <li onClick={() => !isLogin && setIsOpen(true)}>
-            <NavLink to={isLogin ? "/favrecipe" : "/"}>Favourites</NavLink>
-          </li>
-          <li onClick={isLogin ? handleLogout : () => setIsOpen(true)} style={styles.loginBtn}>
-            <p>{isLogin ? "Logout" : "Login"}</p>
-          </li>
-        </ul>
-      </header>
-
-      {isOpen && (
-        <Modal onclose={() => setIsOpen(false)}>
-          <InputForm onLoginSuccess={handleLoginSuccess} />
-        </Modal>
-      )}
+        <header>
+            <h2>Food Blog</h2>
+            <ul>
+                <li><NavLink to="/">Home</NavLink></li>
+                <li onClick={()=>isLogin && setIsOpen(true)}><NavLink to={ !isLogin ? "/myRecipe" : "/"}>My Recipe</NavLink></li>
+                <li onClick={()=>isLogin && setIsOpen(true)}><NavLink to={ !isLogin ? "/favRecipe" : "/"}>Favourites</NavLink></li>
+                <li onClick={checkLogin}><p className='login'>{ (isLogin)? "Login": "Logout" }{user?.email ? `(${user?.email})` : ""}</p></li>
+            </ul>
+        </header>
+       { (isOpen) && <Modal onClose={()=>setIsOpen(false)}><InputForm setIsOpen={()=>setIsOpen(false)}/></Modal>}
     </>
-  );
+  )
 }
-
-const styles = {
-  header: {
-    backgroundColor: "#ff6347",
-    padding: "10px 20px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    color: "#fff",
-  },
-  navList: {
-    listStyle: "none",
-    display: "flex",
-    gap: "20px",
-    margin: 0,
-    padding: 0,
-    cursor: "pointer",
-  },
-  loginBtn: {
-    fontWeight: "bold",
-  },
-};

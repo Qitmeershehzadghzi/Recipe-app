@@ -1,16 +1,17 @@
-const mongoose =require('mongoose')
-const recipeSchema =mongoose.Schema({
+const mongoose=require("mongoose")
+
+const recipeSchema=mongoose.Schema({
     title:{
         type:String,
-        required :true
+        required:true
     },
-    ingrediants:{
-        type:String,
-        required :true
+    ingredients:{
+        type:Array,
+        required:true
     },
-    instruction:{
+    instructions:{
         type:String,
-        required :true
+        required:true
     },
     time:{
         type:String,
@@ -18,5 +19,11 @@ const recipeSchema =mongoose.Schema({
     coverImage:{
         type:String,
     },
+    createdBy:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User"
+    }
+
 },{timestamps:true})
-module.exports=mongoose.model('recipe',recipeSchema)
+
+module.exports=mongoose.model("Recipes",recipeSchema)
